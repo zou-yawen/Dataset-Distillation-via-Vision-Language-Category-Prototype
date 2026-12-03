@@ -104,10 +104,13 @@ def main(args, logger, repeat=1):
 
 def train(args, model, train_loader, val_loader, plotter=None, logger=None):
     criterion = nn.CrossEntropyLoss().cuda()
-    optimizer = optim.SGD(model.parameters(),
-                          args.lr,
-                          momentum=args.momentum,
-                          weight_decay=args.weight_decay)
+    optimizer = torch.optim.AdamW(
+    model.parameters(),
+    lr=0.001,
+    betas=(0.9, 0.999),
+    eps=1e-8,
+    weight_decay=0.01,
+)
 
     scheduler = optim.lr_scheduler.MultiStepLR(
         optimizer, milestones=[2 * args.epochs // 3, 5 * args.epochs // 6], gamma=0.2)
